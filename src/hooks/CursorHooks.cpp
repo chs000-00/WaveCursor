@@ -1,0 +1,30 @@
+#include "../CursorManager.hpp"
+#include <Geode/Modify/CCEglView.hpp>
+#include <Geode/Modify/PlatformToolbox.hpp>
+
+using namespace geode::prelude;
+
+// #ifdef GEODE_IS_WINDOWS
+
+class $modify(CCEGLView) {
+    void showCursor(bool state) {
+        CursorManager::get()->m_isRealCursorShown = state;
+        CCEGLView::showCursor(false);
+    }
+};
+
+// #elif GEODE_IS_MACOS
+
+// class $modify(PlatformToolbox) {
+//     static void showCursor() {
+//         CursorManager::get()->m_isRealCursorShown = true;
+//         PlatformToolbox::showCursor();
+//     }
+
+//     static void hideCursor() {
+//         CursorManager::get()->m_isRealCursorShown = false;
+//         PlatformToolbox::hideCursor();
+//     }
+// };
+
+// #endif

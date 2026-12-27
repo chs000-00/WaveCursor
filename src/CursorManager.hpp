@@ -16,5 +16,9 @@ public:
     void enableDisableTrail(bool state);
     void update();
     void setCursorSize(int size);
-    bool m_show = false;
+    bool m_isRealCursorShown = true;
+
+    inline SimpleCursor* getCursor() {
+        return m_cursor;
+    }
 };

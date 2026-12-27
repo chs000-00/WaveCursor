@@ -19,7 +19,8 @@ $execute {
     // auto platform = PlatformManager::get();
     auto c =  CursorManager::get();
 
-
+    CCEGLView::get()->showCursor(false);
+    CursorManager::get()->m_isRealCursorShown = true;
 
     // platform->init();
 

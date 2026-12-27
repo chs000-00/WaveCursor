@@ -54,24 +54,39 @@ public:
     void updateDisplayedOpacity(GLubyte opacity) { m_cursorSprite->updateDisplayedOpacity(opacity); }
     // TrailType m_trail;
 
-    void setVisibleTrail(bool visible) {
-        if (this->m_plainTrail) { this->m_plainTrail->setVisible(visible); }
-        if (this->m_ghostTrail) { this->m_ghostTrail->setVisible(visible); }
-        if (this->m_hardTrail) { this->m_hardTrail->setVisible(visible); }
+    inline void setVisibleTrail(bool visible) {
+        if (this->m_plainTrail) { this->m_visiblePlainTrail = true; }
+        if (this->m_ghostTrail) { this->m_visibleGhostTrail = true; }
+        if (this->m_hardTrail) { this->m_visibleHardTrail = true; }
     }
 
     void createPlainTrail();
     void createGhostTrail();
     void createHardTrail();
-
     void disableAllTrails();
 
+    bool m_visibleCursorSprite = false;
+    bool m_shouldHideFromSoggy = false;
+    bool m_visiblePlainTrail = false;
+    bool m_visibleGhostTrail = false;
+    bool m_visibleHardTrail = false;
+
+    inline CCMotionStreak* getPlainTrail() {
+        return m_plainTrail;
+    }
+    inline GhostTrailEffect* getGhostTrail() {
+        return m_ghostTrail;
+    }
+    inline HardStreak* getHardTrail() {
+        return m_hardTrail;
+    }
 
 protected:
     bool init(const CursorData& cursorData);
     CursorData m_cursorData;
 
     Ref<SimplePlayer> m_cursorSprite = nullptr;
+
     Ref<CCSprite> m_ohMySog = nullptr;
 
     Ref<CCMotionStreak> m_plainTrail = nullptr;

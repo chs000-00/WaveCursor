@@ -33,6 +33,7 @@ void CursorManager::createCursor() {
     this->m_cursor->setAnchorPoint(ccp(1.0f, 0.5f));
 
     this->m_cursor->setScale(this->m_cursorSize);
+    this->m_cursor->setVisible(false);
 
     // auto trailType = Mod::get()->getSettingValue<std::string>("trail-type");
     // log::info("Creating trailType {}", trailType);
@@ -62,10 +63,10 @@ void CursorManager::update() {
     //         ((!g->getGameVariable(GameVar::LockCursor)) && g->getGameVariable(GameVar::ShowCursor));   
     // }
 
-    this->m_cursor->setVisible(this->m_show);
+    this->m_cursor->m_visibleCursorSprite = this->m_isRealCursorShown;
 
     if (this->m_enableTrail) {
-        this->m_cursor->setVisibleTrail(this->m_show);
+        this->m_cursor->setVisibleTrail(this->m_isRealCursorShown);
     }
 }
 

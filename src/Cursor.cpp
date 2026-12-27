@@ -62,13 +62,9 @@ bool SimpleCursor::init(const CursorData& cursorData) {
 }
 
 void SimpleCursor::createPlainTrail() {
-    if (this->m_hardTrail) { this->m_hardTrail->setVisible(false); }
-    if (this->m_ghostTrail) { this->m_ghostTrail->setVisible(false); }
-
     auto gm = GameManager::get();
-
     if (this->m_plainTrail) {
-        this->m_plainTrail->setVisible(true); 
+        // this->m_visiblePlainTrail = true;
         auto sprite = "streak_0" + std::to_string(gm->getPlayerStreak()) + "_001.png";
         log::info("Loading PlainStreak {}", sprite);
         this->m_plainTrail->setTexture(CCTextureCache::get()->addImage(sprite.c_str(), true));
@@ -89,6 +85,7 @@ void SimpleCursor::createPlainTrail() {
         OverlayManager::get()->addChild(this->m_plainTrail);
         this->m_plainTrail->setID("cursor-plain-trail"_spr); 
         this->m_plainTrail->setZOrder(9999);
+        this->m_plainTrail->setVisible(false);
     }
 
     if (gm->getPlayerStreak() == 6) {
@@ -103,51 +100,45 @@ void SimpleCursor::createPlainTrail() {
 
 
 void SimpleCursor::createHardTrail() {
-    if (this->m_plainTrail) { this->m_plainTrail->setVisible(false); }
-    if (this->m_ghostTrail) { this->m_ghostTrail->setVisible(false); }
-
-    if (this->m_hardTrail) {
-         this->m_hardTrail->setVisible(true); 
-    } else {
-        this->m_hardTrail = HardStreak::create();
-    }
+    // if (this->m_hardTrail) {
+    //     //  this->m_visibleHardTrail = true;
+    // } else {
+    //     this->m_hardTrail = HardStreak::create();
+    // }
 }
 
 
 void SimpleCursor::createGhostTrail() {
-    if (this->m_plainTrail) { this->m_plainTrail->setVisible(false); }
-    if (this->m_hardTrail) { this->m_hardTrail->setVisible(false); }
+    // if (this->m_ghostTrail) {
+    //     //  this->m_visibleGhostTrail = true;
+    // } else {
+    //     this->m_ghostTrail = GhostTrailEffect::create();
+    //     // this->m_ghostTrail->runWithTarget(, 0.05, 0.4, -1, 0.6, false);
 
-    if (this->m_ghostTrail) {
-         this->m_ghostTrail->setVisible(true); 
-    } else {
-        this->m_ghostTrail = GhostTrailEffect::create();
-        // this->m_ghostTrail->runWithTarget(, 0.05, 0.4, -1, 0.6, false);
-
-        this->m_ghostTrail->m_iconSprite = this->getSimplePlayer()->m_firstLayer;
-        this->m_ghostTrail->m_snapshotInterval = 0.05;
-        this->m_ghostTrail->m_fadeInterval = 0.4;
-        // if (0.6 <= .1f) 0.6 = .1f;
-        this->m_ghostTrail->m_scaleTwice = false;
-        this->m_ghostTrail->m_ghostScale = 0.6;
-        this->schedule(schedule_selector(BetterGhostTrailEffect::fixedTrailSnapshot), 0.05);
-        if (-1 > 0.f) this->runAction(cocos2d::CCSequence::create(
-            cocos2d::CCDelayTime::create(-1),
-            cocos2d::CCCallFunc::create(this, callfunc_selector(GhostTrailEffect::stopTrail)),
-            nullptr
-        ));
+    //     this->m_ghostTrail->m_iconSprite = this->getSimplePlayer()->m_firstLayer;
+    //     this->m_ghostTrail->m_snapshotInterval = 0.05;
+    //     this->m_ghostTrail->m_fadeInterval = 0.4;
+    //     // if (0.6 <= .1f) 0.6 = .1f;
+    //     this->m_ghostTrail->m_scaleTwice = false;
+    //     this->m_ghostTrail->m_ghostScale = 0.6;
+    //     this->schedule(schedule_selector(BetterGhostTrailEffect::fixedTrailSnapshot), 0.05);
+    //     if (-1 > 0.f) this->runAction(cocos2d::CCSequence::create(
+    //         cocos2d::CCDelayTime::create(-1),
+    //         cocos2d::CCCallFunc::create(this, callfunc_selector(GhostTrailEffect::stopTrail)),
+    //         nullptr
+    //     ));
         
       
-        // this->m_ghostTrail->doBlendAdditive();
-        this->m_ghostTrail->m_color = ccBLACK;
-        OverlayManager::get()->addChild(m_ghostTrail);
-        this->m_ghostTrail->setVisible(false);
+    //     // this->m_ghostTrail->doBlendAdditive();
+    //     this->m_ghostTrail->m_color = ccBLACK;
+    //     OverlayManager::get()->addChild(m_ghostTrail);
+    //     this->m_visibleGhostTrail = false;
 
-        // CCLayer* ghostContainer = CCLayer::create();
-        // ghostContainer->setID("ghost-container"_spr);
-        // OverlayManager::get()->addChild(ghostContainer);
-        // this->m_ghostTrail->m_objectLayer = ghostContainer;
-    }
+    //     // CCLayer* ghostContainer = CCLayer::create();
+    //     // ghostContainer->setID("ghost-container"_spr);
+    //     // OverlayManager::get()->addChild(ghostContainer);
+    //     // this->m_ghostTrail->m_objectLayer = ghostContainer;
+    // }
 }
 
 void SimpleCursor::update(float dt) {
@@ -160,9 +151,9 @@ void SimpleCursor::update(float dt) {
 }
 
 void SimpleCursor::disableAllTrails() {
-    if (this->m_plainTrail) { this->m_plainTrail->setVisible(false); }
-    if (this->m_hardTrail) { this->m_hardTrail->setVisible(false); }
-    if (this->m_ghostTrail) { this->m_ghostTrail->setVisible(false); }
+    if (this->m_plainTrail) { this->m_visibleHardTrail = false; }
+    if (this->m_hardTrail) { this->m_visibleHardTrail = false; }
+    if (this->m_ghostTrail) { this->m_visibleGhostTrail = false; }
 }
 
 void SimpleCursor::aprilFoolsActivity() {
@@ -182,14 +173,15 @@ void SimpleCursor::aprilFoolsActivity() {
             this->m_ohMySog->setScale(0.5);
 
         }
-        this->m_cursorSprite->setVisible(false);
+        this->m_shouldHideFromSoggy = false;
         this->setRotation(0);
     } else {
-        this->m_cursorSprite->setVisible(true);
+        this->m_shouldHideFromSoggy = true;
         this->setRotation(240);
 
         // when the clock strikes zero...
         if (this->m_ohMySog) {
+            this->m_ohMySog->removeFromParent();
             this->m_ohMySog = nullptr;
         }
     }
