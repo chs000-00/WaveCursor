@@ -1,3 +1,18 @@
+# 1.4.0
+
+- Fixed cursor hiding under megahack menus (and possibly more)  
+- Updated to 2.2091
+
+# 1.3.1
+
+- Fixed a certain issue where a setting wouldn't apply
+
+# 1.3.0
+
+- The MacOS cursor now hides properly!
+- The cursor should now properly enable and disable when other mods want it to
+- Added soggy cat?
+
 # 1.2.4  
 
 - Fixed trail not hiding when setting was disabled
@@ -14,7 +29,7 @@
 
 # 1.2.1
 
-- Fix on more games button ~~cahsing~~ causing a game crash.
+- Fix on more games button causing a game crash.
 
 # 1.2.0
 
