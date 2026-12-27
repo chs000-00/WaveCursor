@@ -190,6 +190,7 @@ void SimpleCursor::aprilFoolsActivity() {
         // when the clock strikes zero...
         if (this->m_ohMySog) {
             this->m_ohMySog->removeFromParent();
+            this->m_ohMySog->setVisible(false);
             this->m_ohMySog = nullptr;
         }
     }
