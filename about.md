@@ -5,7 +5,7 @@ This mod also adds your **<cj>trail</c>** to the <cy>cursor</c>.
 
 ## Notes
 
-There is an <cr>issue</c> where the cursor trail does not show up when starting the game. Restarting the game should fix it.
+There is an <cr>issue</c> on MacOS with SDL mod where the cursor will continue showing up. Disabling SDL mod will fix this.
 
 ## Special thanks
 

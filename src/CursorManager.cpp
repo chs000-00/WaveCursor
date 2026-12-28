@@ -63,7 +63,7 @@ void CursorManager::update() {
     //         ((!g->getGameVariable(GameVar::LockCursor)) && g->getGameVariable(GameVar::ShowCursor));   
     // }
 
-    this->m_cursor->m_visibleCursorSprite = this->m_isRealCursorShown;
+    this->m_cursor->m_visibleCursorSprite = this->m_isRealCursorShown && !this->m_cursor->m_shouldHideFromSoggy;
 
     if (this->m_enableTrail) {
         this->m_cursor->setVisibleTrail(this->m_isRealCursorShown);

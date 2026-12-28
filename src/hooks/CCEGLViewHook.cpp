@@ -5,7 +5,7 @@ using namespace geode::prelude;
 
 
 #define RENDER(n) n ->setVisible(true); n -> visit(); n -> setVisible(false)
-#define RENDER_TRAIL(n) if (auto n = cursor->get##n ()) { if (cursor->m_visible##n ) {RENDER(n);}}
+#define RENDER_TRAIL(n) if (auto n = cursor->get##n ()) { if (cursor->m_visible##n && cursor->m_visibleCursorSprite ) {RENDER(n);}}
 
 
 class $modify(cocos2d::CCEGLView) {             
