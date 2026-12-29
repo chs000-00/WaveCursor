@@ -1,5 +1,4 @@
 #include "CursorManager.hpp"
-#include "Geode/modify/Modify.hpp"
 // #include "platform/Platform.hpp"
 #include <Geode/Geode.hpp>
 #include <Geode/binding/PlatformToolbox.hpp>

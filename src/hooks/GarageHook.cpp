@@ -1,5 +1,5 @@
 #include "../CursorManager.hpp"
-#include <Geode/Modify/GJGarageLayer.hpp>
+#include <Geode/modify/GJGarageLayer.hpp>
 
 using namespace geode::prelude;
 

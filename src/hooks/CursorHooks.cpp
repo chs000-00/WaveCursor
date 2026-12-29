@@ -1,6 +1,6 @@
 #include "../CursorManager.hpp"
-#include <Geode/Modify/CCEglView.hpp>
-#include <Geode/Modify/PlatformToolbox.hpp>
+#include <Geode/modify/CCEglView.hpp>
+#include <Geode/modify/PlatformToolbox.hpp>
 
 using namespace geode::prelude;
 

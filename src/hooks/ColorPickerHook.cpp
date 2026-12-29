@@ -1,5 +1,5 @@
 #include "../CursorManager.hpp"
-#include <Geode/Modify/CharacterColorPage.hpp>
+#include <Geode/modify/CharacterColorPage.hpp>
 
 using namespace geode::prelude;
 
