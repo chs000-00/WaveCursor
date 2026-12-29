@@ -2,6 +2,7 @@
 
 - Fixed cursor hiding under megahack menus (and possibly more)  
 - Updated to 2.2091
+- Fixed annoying soggy cursor offset
 
 # 1.3.1
 

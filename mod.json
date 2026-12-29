@@ -19,8 +19,8 @@
             "name": "Cursor size",
 			"description": "How large should the cursor appear?",
             "default": 55,
-            "min": 40,
-            "max": 90,
+            "min": 30,
+            "max": 100,
             "control": {
                 "slider": true
             }

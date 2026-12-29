@@ -66,7 +66,7 @@ public:
     void disableAllTrails();
 
     bool m_visibleCursorSprite = false;
-    bool m_shouldHideFromSoggy = false;
+    bool m_shouldHideFromSoggy = true;
     bool m_visiblePlainTrail = false;
     bool m_visibleGhostTrail = false;
     bool m_visibleHardTrail = false;
@@ -74,11 +74,17 @@ public:
     inline CCMotionStreak* getPlainTrail() {
         return m_plainTrail;
     }
+
     inline GhostTrailEffect* getGhostTrail() {
         return m_ghostTrail;
     }
+
     inline HardStreak* getHardTrail() {
         return m_hardTrail;
+    }
+
+    inline CCSprite* getSoggy() {
+        return m_ohMySog;
     }
 
 protected:

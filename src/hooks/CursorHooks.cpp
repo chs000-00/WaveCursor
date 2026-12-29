@@ -11,6 +11,13 @@ class $modify(CCEGLView) {
         CursorManager::get()->m_isRealCursorShown = state;
         CCEGLView::showCursor(false);
     }
+    
+    void toggleLockCursor(bool t) {
+        if (t) {
+            this->showCursor(false);
+        }
+        CCEGLView::toggleLockCursor(t);
+    }
 };
 
 // #elif GEODE_IS_MACOS

@@ -177,14 +177,14 @@ void SimpleCursor::aprilFoolsActivity() {
         if (!this->m_ohMySog) {
             this->m_ohMySog = CCSprite::create("sog.png"_spr);
             this->addChild(this->m_ohMySog);
-            this->m_ohMySog->setAnchorPoint({0.25, 0.55});
+            this->m_ohMySog->setAnchorPoint({0.0, 0.55});
             this->m_ohMySog->setScale(0.5);
         }
-        this->m_shouldHideFromSoggy = false;
+        this->m_shouldHideFromSoggy = true;
         this->setRotation(0);
         this->m_ohMySog->setVisible(true);
     } else {
-        this->m_shouldHideFromSoggy = true;
+        this->m_shouldHideFromSoggy = false;
         this->setRotation(240);
 
         // when the clock strikes zero...
@@ -194,4 +194,6 @@ void SimpleCursor::aprilFoolsActivity() {
             this->m_ohMySog = nullptr;
         }
     }
+
+    getSimplePlayer()->setVisible(!m_shouldHideFromSoggy);
 }
