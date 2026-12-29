@@ -1,8 +1,9 @@
 # 1.4.0
 
-- Fixed cursor hiding under megahack menus (and possibly more)  
 - Updated to 2.2091
+- Fixed cursor hiding under megahack menus (and other mod menus more)
 - Fixed annoying soggy cursor offset
+- Fixed issue where cursor would not hide with lock cursor enabled
 
 # 1.3.1
 
